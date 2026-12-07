@@ -1,0 +1,50 @@
+* TODO Reading list [0/4]
+** TODO Section 1 [0/5]
+*** TODO Linux man pages proc(5)
+**** when looking at proc/net/ 
+use "local_address" to get port num from column 1, which is formated in hex big endian
+
+skip to : then parse ie 0100007F:1F90 for 127.0.0.1:8080
+
+column 9 is the socket inode which contains a plain decimal ie 48291
+
+this decimal is the socket[48291] which is contained in the pid
+
+after finding a pid with the correct socket number we can stop unless it is a shared port
+
+were going to use syscall.readlink() with a 64byte buffer to scan pid
+
+keep a decreminting count of inodes that would be found in the first step of the parse and use
+that to limit the search
+
+overview of process logic 
+ scan local_address table colum 1 for hex:port that matches ip:port
+ then check colum9 for the inode of the correct decimal that will match pid in /proc/<pid>/fd
+through symbolic link with syscall.readlink() 
+decrement count_inode for each found link, when count_inode = 0 return
+
+*** TODO Linux man pages tcp(7)
+*** TODO Golang filepath package
+*** TODO Golang os package
+*** TODO Implement Internal/inspector
+fist use scaner.scan to read the proc/net/tcp into a buffer. 
+** TODO Section 2 [0/4]
+*** TODO Linux socket (7)
+*** TODO Go os exec & syscall
+*** TODO go signal package
+*** TODO Implement Internal/cleaner
+** TODO Section 3 [0/6]
+*** TODO Gil Tene how to measure latency 
+*** TODO go net/http
+*** TODO go net 
+*** TODO go sync and go time
+*** TODO go 1.27 release net/http automatic 256kb responce body
+*** TODO implement internal/bench
+** TODO Section 4 [0/7]
+*** TODO go slices
+*** TODO go encoding/json/v2
+*** TODO go encoding/csv
+*** TODO go  httptest
+*** TODO testing/synctest
+*** TODO runtime/pprof
+*** TODO Implement report and *_test.go
